@@ -1649,3 +1649,12 @@ td.no {
    lab's own check) and would also have to appear in the row's accessible name
    (axe label-content-name-mismatch). CSS generated content is neither. */
 .packet::before { content: attr(data-title); }
+
+/* Shared dated copy stays readable and dismissible through re-renders. */
+.curve-status, .curve-reading { line-height: 1.6; overflow-wrap: anywhere; }
+.curve-status[hidden] { display: none !important; }
+.curve-status-heading { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.curve-status-heading .btn { white-space: normal; text-align: left; }
+.curve-status h3 { margin-top: 1.25rem; }
+.curve-status li + li, .curve-reading li + li { margin-top: .85rem; }
+.curve-status ul, .curve-reading ul { padding-left: 1.3rem; }

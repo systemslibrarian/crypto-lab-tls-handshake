@@ -1,4 +1,5 @@
 import './style.css';
+import { curveStatusMarkup } from './curve-status';
 import {
   MITM_ATTACKS,
   runFullHandshake,
@@ -36,6 +37,8 @@ if (!app) {
   throw new Error('Missing #app root');
 }
 const appRoot = app;
+// Keep a dismissed notice hidden through this page’s interactive re-renders.
+let curveStatusDismissed = false;
 
 interface State {
   trace: HandshakeTrace;
@@ -126,7 +129,7 @@ function stopAuto(): void {
 function overviewSection(): string {
   return `
   <section class="panel">
-    <h2><span class="section-num">1</span> What TLS 1.3 Gives You</h2>
+    <h2 id="tls-overview-heading" tabindex="-1"><span class="section-num">1</span> What TLS 1.3 Gives You</h2>
     <p class="lead">TLS is the protocol behind every <code>https://</code> connection. The handshake's job is to turn an
       open, untrusted network into a channel with three properties — using cryptographic primitives you may have only
       met in isolation. TLS 1.3 (RFC 9846) is a major cleanup of TLS 1.2: fewer round trips, forward secrecy by
@@ -330,13 +333,20 @@ function keyExchangeSection(t: HandshakeTrace): string {
     <p class="lead kx-note">The two <strong>private</strong> inputs differ
       (<span class="mono">${esc(shortHexStr(kx.clientPrivateHex))}</span> vs
       <span class="mono">${esc(shortHexStr(kx.serverPrivateHex))}</span>) — yet the outputs above are byte-for-byte
-      identical. That is the whole trick, and it is why an eavesdropper who sees only the two public keys still cannot
-      compute the secret.</p>
+      identical. Under X25519’s key-agreement assumption, a passive observer who sees only the two public keys
+      cannot compute the secret from them.</p>
     <p class="lead">${pill(kx.agrees, 'both sides independently computed the same 32-byte ECDHE secret')}</p>
-    <p class="lead">Modern deployments wrap this in a <strong>hybrid</strong> exchange (X25519 + ML-KEM-768) so the
-      session survives a future quantum computer. See
-      <a href="https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/">pq-tls-handshake</a> and
-      <a href="https://systemslibrarian.github.io/crypto-lab-key-exchange/">key-exchange</a>.</p>
+    <p class="lead"><strong>Hybrid key exchange has a specific goal:</strong> Chrome recommends
+      <strong>X25519MLKEM768</strong>, combining X25519 and ML-KEM-768. With a suitable combiner and correct
+      implementation, the shared secret can remain confidential if at least one component remains secure.
+      This can protect recorded traffic against later decryption; it does not make the entire TLS session
+      post-quantum. Peer authentication and transcript checks remain separate requirements.
+      <a href="https://www.rfc-editor.org/rfc/rfc9954.html#section-1.3">RFC 9954 scope</a> ·
+      <a href="https://www.rfc-editor.org/rfc/rfc9954.html#section-6">combiner assumptions</a> ·
+      <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Chrome recommendation</a>.</p>
+    <p class="lead">This lab runs its existing X25519 exchange. Compare the hybrid key-exchange model in
+      <a href="https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/">pq-tls-handshake</a> and the
+      <a href="https://systemslibrarian.github.io/crypto-lab-key-exchange/">key-exchange</a> lab.</p>
   </section>`;
 }
 
@@ -408,6 +418,12 @@ function authSection(t: HandshakeTrace): string {
     <p class="lead">Key exchange alone proves nothing about <em>who</em> is on the other end — an attacker can do ECDHE
       too. The server proves its identity with a certificate chain plus a <code>CertificateVerify</code> signature over
       the live transcript, using a private key only the real server holds.</p>
+    <p class="lead"><strong>December policy boundary:</strong> the model certificates and
+      <code>CertificateVerify</code> use Ed25519 here. This is not a demonstration of Chrome’s announced
+      P-256 CA-key rejection: that rule concerns P-256 CA keys in chains to a Chrome Root Store root, including
+      intermediate CAs. It does not target the X25519 key exchange. A different algorithm name is not a security
+      guarantee. See the <a href="https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o">Root Program scope</a>
+      and the <a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md">dated curve status</a>.</p>
     <div class="chain">
       <div class="cert"><div class="role">TRUST ANCHOR · ROOT CA</div><div class="subject">${esc(t.chain.root.subject)}</div>
         <div class="mono">Ed25519 pub: <span class="hl">${esc(shortHex(t.chain.root.publicKey))}</span> · self-signed</div></div>
@@ -800,9 +816,10 @@ function scopeSection(): string {
       </div>`,
       ).join('')}
     </div>
-    <p class="lead">For full certificate-path work — X.509 parsing, validity, name constraints, revocation — see
-      <a href="https://systemslibrarian.github.io/crypto-lab-pki-chain/">pki-chain</a>. For a hybrid post-quantum
-      handshake, see <a href="https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/">pq-tls-handshake</a>.</p>
+    <p class="lead">For selected certificate-path concepts — trust anchors, validity, name constraints and revocation — see
+      <a href="https://systemslibrarian.github.io/crypto-lab-pki-chain/">pki-chain</a>; its teaching model uses JSON
+      rather than X.509 encoding. For a hybrid key-exchange comparison, see
+      <a href="https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/">pq-tls-handshake</a>.</p>
   </section>`;
 }
 
@@ -862,6 +879,7 @@ function render(): void {
             the peer; the application must also check the hostname and intended service.</p>
         </aside>
       </header>
+      ${curveStatusMarkup(curveStatusDismissed)}
       ${overviewSection()}
       ${simulatorSection(t)}
       ${keyExchangeSection(t)}
@@ -872,6 +890,15 @@ function render(): void {
       ${serviceBindingSection(state.bindingRoute, state.bindingPolicy, bindingHandshakeChecks())}
       ${comparisonSection()}
       ${scopeSection()}
+      <section class="panel curve-reading" aria-labelledby="further-reading-heading">
+        <h2 id="further-reading-heading">Further reading</h2>
+        <ul>
+          <li><a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md">Curve status · Dec 2026</a> — shared dated policy, advisory and reporting sources.</li>
+          <li><a href="https://www.rfc-editor.org/rfc/rfc9954.html#section-1.3">RFC 9954 scope</a> and <a href="https://www.rfc-editor.org/rfc/rfc9954.html#section-6">security considerations</a> — conditional hybrid shared-secret protection and separate authentication.</li>
+          <li><a href="https://www.rfc-editor.org/rfc/rfc10024.html">RFC 10024</a> — the X25519MLKEM768 group and its component exchanges.</li>
+          <li><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Chrome’s HTTPS announcement</a> and <a href="https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o">Root Program clarification</a> — the CA-key rule and its exceptions.</li>
+        </ul>
+      </section>
     </main>
     ${footer()}`;
 
@@ -906,6 +933,13 @@ async function replaceTrace(trace: HandshakeTrace): Promise<void> {
 }
 
 function wire(): void {
+  document.querySelector<HTMLButtonElement>('#dismiss-curve-status')?.addEventListener('click', () => {
+    curveStatusDismissed = true;
+    const notice = document.querySelector<HTMLElement>('#curve-status-2026-12');
+    if (notice) notice.hidden = true;
+    document.querySelector<HTMLElement>('#tls-overview-heading')?.focus({ preventScroll: true });
+  });
+
   document.querySelector('#nextBtn')?.addEventListener('click', () => {
     stopAuto();
     go(state.step + 1);

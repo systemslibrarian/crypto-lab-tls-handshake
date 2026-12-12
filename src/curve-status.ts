@@ -1,0 +1,19 @@
+// Shared wording: crypto-lab/docs/curve-status-2026-12.md, reviewed 12 December 2026.
+// Keep this presentation-only notice separate from the handshake implementation.
+export function curveStatusMarkup(dismissed: boolean): string {
+  return `
+  <section class="panel curve-status" id="curve-status-2026-12" aria-labelledby="curve-status-title"${dismissed ? ' hidden' : ''}>
+    <div class="curve-status-heading"><h2 id="curve-status-title">Curve status · Dec 2026</h2><button type="button" class="btn" id="dismiss-curve-status">Dismiss curve status notice</button></div>
+    <p>Reviewed <strong>12 December 2026</strong>. These entries record policy and advisory status. They do not disclose an attack.</p>
+    <h3>OFFICIAL ACTION</h3>
+    <ul>
+    <li><strong>NSA · 2 December:</strong> National Security Systems must accelerate their move to post-quantum cryptography. The advisory's inventory step flags elliptic curves other than <strong>P-384 and P-521</strong> for ECDH or ECDSA, and separately flags EdDSA and pairing-based cryptography. Those two exceptions apply to that inventory wording; they are not post-quantum protection. <strong>RSA-3072 or P-384</strong> are named as interim classical roots. <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">NSA press release</a> · <a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF">advisory, §§1–3</a></li>
+    <li><strong>Chrome · 3 December, clarified 11 December:</strong> From <strong>15 March 2027</strong>, Chrome intends to reject chains to a <strong>Chrome Root Store</strong> root if <strong>any CA key</strong>, including an intermediate, uses <strong>ECDSA P-256 (secp256r1)</strong>. Affected sites will show a full-page certificate warning. Replacement chains must have no P-256 CA key; CNSA 1.0 compliance is preferred. <strong>Leaf P-256 keys are encouraged to migrate but are not blocked by this rule. Locally trusted private PKIs are excluded.</strong> Chrome recommends hybrid <strong>X25519MLKEM768</strong> and plans Merkle Tree Certificate support in early 2027. It identifies no specific finding behind this policy. <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Chrome announcement</a> · <a href="https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o">Root Program scope</a></li>
+    <li><strong>Ethereum Foundation · 6 December:</strong> “BN254 should now be treated as insecure, including against classical, non-quantum attackers.” The warning publishes no attack, cost, or security level. It states that Ethereum L1 and ordinary wallets are unaffected. <a href="https://blog.ethereum.org/2026/12/06/bn254-security-warning">EF warning</a></li>
+    </ul>
+    <h3>REPORTED</h3>
+    <p>The <strong>New York Times</strong> reported on 7 December that an unnamed source described a weakness in a weaker form of elliptic-curve cryptography. The curve was not named. Neither AI lab has confirmed that detail. <a href="https://www.nytimes.com/2026/12/07/us/politics/nsa-encryption-ai.html">Original report</a> · <a href="https://www.inquirer.com/news/nation-world/ai-national-security-break-encryption-elliptic-curve-cryptography-anthropic-openai-china-20261208.html">NYT reporting republished by the Inquirer, 8 December</a></p>
+    <h3>NOT NAMED</h3>
+    <p><strong>Anthropic and OpenAI's 5 December joint statement</strong> says tests of unreleased models found weaknesses in some internet cryptography. It names no affected curve or algorithm. <strong>secp256k1 and BLS12-381 are not named as affected curves in that statement or the EF warning.</strong> “Not named” is not a security guarantee. <a href="https://www.anthropic.com/news/joint-statement-cryptography">Joint statement</a></p>
+  </section>`;
+}
