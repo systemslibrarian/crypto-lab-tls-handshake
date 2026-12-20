@@ -341,6 +341,9 @@ function keyExchangeSection(t: HandshakeTrace): string {
       implementation, the shared secret can remain confidential if at least one component remains secure.
       This can protect recorded traffic against later decryption; it does not make the entire TLS session
       post-quantum. Peer authentication and transcript checks remain separate requirements.
+      Quantum computers exist today. Q-Day would require one powerful and reliable enough
+      to compromise deployed public-key systems. That would put vulnerable handshakes at risk
+      even if the symmetric cipher still works as intended.
       <a href="https://www.rfc-editor.org/rfc/rfc9954.html#section-1.3">RFC 9954 scope</a> ·
       <a href="https://www.rfc-editor.org/rfc/rfc9954.html#section-6">combiner assumptions</a> ·
       <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Chrome recommendation</a>.</p>
