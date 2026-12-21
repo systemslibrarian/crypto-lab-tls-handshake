@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "npm run reading:check && tsc && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "tsx scripts/phase-checks.ts all",
@@ -16,7 +16,9 @@
     "verify:resumption": "tsx scripts/phase-checks.ts resumption",
     "verify:service-binding": "tsx scripts/phase-checks.ts service-binding",
     "test:a11y": "playwright test",
-    "test:mutations": "tsx scripts/mutations.ts"
+    "test:mutations": "tsx scripts/mutations.ts",
+    "reading:write": "node scripts/reading-sync.mjs write",
+    "reading:check": "node scripts/reading-sync.mjs check"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
