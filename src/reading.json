@@ -14,5 +14,29 @@
     "checkedUtc": "2026-12-21",
     "label": "Hybrid key agreement",
     "note": "The published hybrid key-agreement reference cited by the lab."
+  },
+  {
+    "label": "HKDF key derivation",
+    "citation": "H. Krawczyk, P. Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, RFC Editor, 2010.",
+    "doi": "10.17487/RFC5869",
+    "catalogId": "CL18604",
+    "checkedUtc": "2026-12-21",
+    "note": "Defines the extract-and-expand building block used by the key-schedule panel; TLS specifies its protocol-specific labels and transcript contexts."
+  },
+  {
+    "label": "Application protocol negotiation",
+    "citation": "S. Friedl, A. Popov, A. Langley, E. Stephan. Transport Layer Security (TLS) Application-Layer Protocol Negotiation Extension. RFC 7301, RFC Editor, 2014.",
+    "doi": "10.17487/RFC7301",
+    "catalogId": null,
+    "checkedUtc": "2026-12-21",
+    "note": "The ALPN specification behind the service-binding discussion. That exercise uses declared protocol fixtures rather than adding ALPN extension bytes to the handshake."
+  },
+  {
+    "label": "Secure TLS deployment guidance",
+    "citation": "Y. Sheffer, P. Saint-Andre, T. Fossati. Recommendations for Secure Use of Transport Layer Security (TLS) and Datagram Transport Layer Security (DTLS). RFC 9325, RFC Editor, 2022.",
+    "doi": "10.17487/RFC9325",
+    "catalogId": null,
+    "checkedUtc": "2026-12-21",
+    "note": "Secure deployment guidance for the existing SNI, ALPN and resumption discussion, especially Sections 3.7–3.10. The browser simulation is not a production TLS stack."
   }
 ]

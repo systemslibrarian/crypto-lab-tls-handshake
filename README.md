@@ -257,6 +257,9 @@ Related: [pq-tls-handshake](https://systemslibrarian.github.io/crypto-lab-pq-tls
 
 - **TLS version 1.3.** E. Rescorla. The Transport Layer Security (TLS) Protocol Version 1.3. RFC 9846, RFC Editor, 2026. [doi:10.17487/RFC9846](https://doi.org/10.17487/RFC9846). The protocol specification for the handshake walkthrough.
 - **Hybrid key agreement.** K. Kwiatkowski, P. Kampanakis, B. E. Westerbaan, D. Stebila. Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3. RFC 10024, 2026. [doi:10.17487/RFC10024](https://doi.org/10.17487/RFC10024). The published hybrid key-agreement reference cited by the lab.
+- **HKDF key derivation.** H. Krawczyk, P. Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, RFC Editor, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869). Defines the extract-and-expand building block used by the key-schedule panel; TLS specifies its protocol-specific labels and transcript contexts.
+- **Application protocol negotiation.** S. Friedl, A. Popov, A. Langley, E. Stephan. Transport Layer Security (TLS) Application-Layer Protocol Negotiation Extension. RFC 7301, RFC Editor, 2014. [doi:10.17487/RFC7301](https://doi.org/10.17487/RFC7301). The ALPN specification behind the service-binding discussion. That exercise uses declared protocol fixtures rather than adding ALPN extension bytes to the handshake.
+- **Secure TLS deployment guidance.** Y. Sheffer, P. Saint-Andre, T. Fossati. Recommendations for Secure Use of Transport Layer Security (TLS) and Datagram Transport Layer Security (DTLS). RFC 9325, RFC Editor, 2022. [doi:10.17487/RFC9325](https://doi.org/10.17487/RFC9325). Secure deployment guidance for the existing SNI, ALPN and resumption discussion, especially Sections 3.7–3.10. The browser simulation is not a production TLS stack.
 
 <!-- END GENERATED FURTHER READING -->
 

@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T12:42:04.237641+00:00",
+  "checkedUtc": "2026-12-21T23:17:06.725802+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -36,6 +36,68 @@
       "crossrefPages": null,
       "officialSource": "https://www.rfc-editor.org/info/rfc10024",
       "crossrefSource": "https://api.crossref.org/works/10.17487/RFC10024"
+    },
+    {
+      "doi": "10.17487/RFC5869",
+      "crossrefDoi": "10.17487/rfc5869",
+      "title": "HMAC-based Extract-and-Expand Key Derivation Function (HKDF)",
+      "authors": [
+        "H. Krawczyk",
+        "P. Eronen"
+      ],
+      "year": 2010,
+      "publisher": "RFC Editor",
+      "citation": "H. Krawczyk, P. Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, RFC Editor, 2010.",
+      "officialSource": "https://www.rfc-editor.org/info/rfc5869",
+      "primaryMetadataSource": "https://www.rfc-editor.org/rfc/rfc5869.html",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC5869",
+      "catalogId": "CL18604",
+      "checkedUtc": "2026-12-21T23:17:06.724896+00:00",
+      "catalogRowAtCheck": 43637,
+      "catalogIdentityStatus": "Previously verified exact-DOI catalog identity retained; the catalog was not independently re-reviewed in this batch.",
+      "editionNote": "Informational RFC, not an Internet Standard. Publication title, byline and edition checked against the RFC Editor text."
+    },
+    {
+      "doi": "10.17487/RFC7301",
+      "crossrefDoi": "10.17487/rfc7301",
+      "title": "Transport Layer Security (TLS) Application-Layer Protocol Negotiation Extension",
+      "authors": [
+        "S. Friedl",
+        "A. Popov",
+        "A. Langley",
+        "E. Stephan"
+      ],
+      "year": 2014,
+      "publisher": "RFC Editor",
+      "citation": "S. Friedl, A. Popov, A. Langley, E. Stephan. Transport Layer Security (TLS) Application-Layer Protocol Negotiation Extension. RFC 7301, RFC Editor, 2014.",
+      "officialSource": "https://www.rfc-editor.org/info/rfc7301",
+      "primaryMetadataSource": "https://www.rfc-editor.org/rfc/rfc7301.html",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC7301",
+      "catalogId": null,
+      "checkedUtc": "2026-12-21T23:17:06.725465+00:00",
+      "catalogIdentityStatus": "Current Master Catalog identity unresolved; no catalog identifier inferred.",
+      "editionNote": "Published RFC edition; title, author order and publication date checked against the RFC Editor text."
+    },
+    {
+      "doi": "10.17487/RFC9325",
+      "crossrefDoi": "10.17487/rfc9325",
+      "title": "Recommendations for Secure Use of Transport Layer Security (TLS) and Datagram Transport Layer Security (DTLS)",
+      "authors": [
+        "Y. Sheffer",
+        "P. Saint-Andre",
+        "T. Fossati"
+      ],
+      "year": 2022,
+      "publisher": "RFC Editor",
+      "citation": "Y. Sheffer, P. Saint-Andre, T. Fossati. Recommendations for Secure Use of Transport Layer Security (TLS) and Datagram Transport Layer Security (DTLS). RFC 9325, RFC Editor, 2022.",
+      "officialSource": "https://www.rfc-editor.org/info/rfc9325",
+      "primaryMetadataSource": "https://www.rfc-editor.org/rfc/rfc9325.html",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC9325",
+      "catalogId": null,
+      "checkedUtc": "2026-12-21T23:17:06.725790+00:00",
+      "catalogIdentityStatus": "Current Master Catalog identity unresolved; no catalog identifier inferred.",
+      "editionNote": "November 2022 Best Current Practice, BCP 195; cited for secure deployment guidance, not as a replacement handshake specification."
     }
-  ]
+  ],
+  "enrichmentScope": "Add directly relevant standards for existing implementation panels and deployment discussion. Preserve earlier citations, application behavior and rollout acceptance states."
 }
