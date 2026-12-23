@@ -838,13 +838,6 @@ function shortHexStr(hex: string): string {
 function footer(): string {
   return `
   <footer class="scripture-footer">
-    <div class="related"><strong>Related demos:</strong>
-      <a href="https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/">pq-tls-handshake</a> ·
-      <a href="https://systemslibrarian.github.io/crypto-lab-ssh-handshake/">ssh-handshake</a> ·
-      <a href="https://systemslibrarian.github.io/crypto-lab-key-exchange/">key-exchange</a> ·
-      <a href="https://systemslibrarian.github.io/crypto-lab-pki-chain/">pki-chain</a> ·
-      <a href="https://systemslibrarian.github.io/crypto-lab-noise-pipe/">noise-pipe</a>
-    </div>
     <div><a href="https://github.com/systemslibrarian/crypto-lab-tls-handshake">Source on GitHub</a> ·
       <a href="https://crypto-lab.systemslibrarian.dev/">More crypto-lab demos</a></div>
     <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>

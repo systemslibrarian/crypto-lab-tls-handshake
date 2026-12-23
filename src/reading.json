@@ -8,12 +8,20 @@
     "note": "The protocol specification for the handshake walkthrough."
   },
   {
-    "citation": "K. Kwiatkowski, P. Kampanakis, B. E. Westerbaan, D. Stebila. Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3. RFC 10024, 2026.",
-    "doi": "10.17487/RFC10024",
-    "catalogId": "CL18895",
-    "checkedUtc": "2026-12-21",
-    "label": "Hybrid key agreement",
-    "note": "The published hybrid key-agreement reference cited by the lab."
+    "label": "Security analysis of the TLS 1.3 handshake",
+    "citation": "B. Dowling, M. Fischlin, F. Günther, D. Stebila. A Cryptographic Analysis of the TLS 1.3 Handshake Protocol. Journal of Cryptology 34(4), 2021.",
+    "doi": "10.1007/s00145-021-09384-1",
+    "catalogId": "EP2020-1044",
+    "checkedUtc": "2026-12-23",
+    "note": "Analyzes the full 1-RTT handshake and the resumption (PSK) handshake, with optional (EC)DHE and 0-RTT, in a multi-stage key-exchange model that tags each of the many session keys with its properties, such as authentication, forward security and replay protection, and proves the intended properties under standard assumptions: the formal account of why the key schedule of Exhibit 5 and the psk_ke, psk_dhe_ke and 0-RTT keys of Exhibit 7 differ."
+  },
+  {
+    "label": "Man-in-the-middle through broken certificate validation",
+    "citation": "M. Georgiev, S. Iyengar, S. Jana, R. Anubhai, D. Boneh, V. Shmatikov. The Most Dangerous Code in the World: Validating SSL Certificates in Non-Browser Software. Proceedings of the 2012 ACM Conference on Computer and Communications Security (CCS), pp. 38-49, 2012.",
+    "doi": "10.1145/2382196.2382204",
+    "catalogId": "CL10331",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows that certificate validation was completely broken in many security-critical applications and libraries, leaving every connection they made open to a man-in-the-middle, and traces the cause to confusing TLS library APIs: what the MITM panel of Exhibit 4 becomes when a client skips the trust-anchor check that stops the attacker's own certificate there."
   },
   {
     "label": "HKDF key derivation",
@@ -22,6 +30,22 @@
     "catalogId": "CL18604",
     "checkedUtc": "2026-12-21",
     "note": "Defines the extract-and-expand building block used by the key-schedule panel; TLS specifies its protocol-specific labels and transcript contexts."
+  },
+  {
+    "label": "Session tickets and resumption against forward secrecy",
+    "citation": "D. Springall, Z. Durumeric, J. A. Halderman. Measuring the Security Harm of TLS Crypto Shortcuts. Proceedings of the 2016 Internet Measurement Conference (IMC), pp. 33-47, 2016.",
+    "doi": "10.1145/2987443.2987480",
+    "catalogId": "CL36217",
+    "checkedUtc": "2026-12-23",
+    "note": "A nine-week measurement of HTTPS sites in the Alexa Top Million that finds Diffie-Hellman value reuse, session resumption and session tickets widely deployed, so that connections to 38% of the sites could be decrypted by an attacker who compromised the server up to 24 hours later, and finds TLS secrets and session state shared across domains: the leaked ticket key of Exhibit 7, Act C, measured on real servers."
+  },
+  {
+    "label": "Replay attacks on 0-RTT",
+    "citation": "M. Fischlin, F. Günther. Replay Attacks on Zero Round-Trip Time: The Case of the TLS 1.3 Handshake Candidates. 2017 IEEE European Symposium on Security and Privacy (EuroS&P), pp. 60-75, 2017.",
+    "doi": "10.1109/eurosp.2017.18",
+    "catalogId": "EP2017-0082",
+    "checkedUtc": "2026-12-23",
+    "note": "Studies what replay attacks, possible because the server contributes nothing to a 0-RTT key, mean for key secrecy in the 0-RTT handshakes of the TLS 1.3 drafts, which accept such replays as inevitable rather than keeping server state, and extends the security models to capture them: the background to the replayed bill payment of Exhibit 7, Act D."
   },
   {
     "label": "Application protocol negotiation",
@@ -38,5 +62,13 @@
     "catalogId": null,
     "checkedUtc": "2026-12-21",
     "note": "Secure deployment guidance for the existing SNI, ALPN and resumption discussion, especially Sections 3.7–3.10. The browser simulation is not a production TLS stack."
+  },
+  {
+    "citation": "K. Kwiatkowski, P. Kampanakis, B. E. Westerbaan, D. Stebila. Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3. RFC 10024, 2026.",
+    "doi": "10.17487/RFC10024",
+    "catalogId": "CL18895",
+    "checkedUtc": "2026-12-21",
+    "label": "Hybrid key agreement",
+    "note": "The published hybrid key-agreement reference cited by the lab."
   }
 ]

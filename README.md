@@ -238,11 +238,6 @@ and test timeouts cannot count as kills. This gate runs before the Pages artifac
 Browse related teaching labs at
 [systemslibrarian.github.io/crypto-lab](https://systemslibrarian.github.io/crypto-lab/).
 
-Related: [pq-tls-handshake](https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/) ·
-[ssh-handshake](https://systemslibrarian.github.io/crypto-lab-ssh-handshake/) ·
-[key-exchange](https://systemslibrarian.github.io/crypto-lab-key-exchange/) ·
-[pki-chain](https://systemslibrarian.github.io/crypto-lab-pki-chain/)
-
 ## License
 
 [MIT](LICENSE) © Paul Clark (systemslibrarian)
@@ -255,12 +250,30 @@ Related: [pq-tls-handshake](https://systemslibrarian.github.io/crypto-lab-pq-tls
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **TLS version 1.3.** E. Rescorla. The Transport Layer Security (TLS) Protocol Version 1.3. RFC 9846, RFC Editor, 2026. [doi:10.17487/RFC9846](https://doi.org/10.17487/RFC9846). The protocol specification for the handshake walkthrough.
-- **Hybrid key agreement.** K. Kwiatkowski, P. Kampanakis, B. E. Westerbaan, D. Stebila. Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3. RFC 10024, 2026. [doi:10.17487/RFC10024](https://doi.org/10.17487/RFC10024). The published hybrid key-agreement reference cited by the lab.
+- **Security analysis of the TLS 1.3 handshake.** B. Dowling, M. Fischlin, F. Günther, D. Stebila. A Cryptographic Analysis of the TLS 1.3 Handshake Protocol. Journal of Cryptology 34(4), 2021. [doi:10.1007/s00145-021-09384-1](https://doi.org/10.1007/s00145-021-09384-1). Analyzes the full 1-RTT handshake and the resumption (PSK) handshake, with optional (EC)DHE and 0-RTT, in a multi-stage key-exchange model that tags each of the many session keys with its properties, such as authentication, forward security and replay protection, and proves the intended properties under standard assumptions: the formal account of why the key schedule of Exhibit 5 and the psk_ke, psk_dhe_ke and 0-RTT keys of Exhibit 7 differ.
+- **Man-in-the-middle through broken certificate validation.** M. Georgiev, S. Iyengar, S. Jana, R. Anubhai, D. Boneh, V. Shmatikov. The Most Dangerous Code in the World: Validating SSL Certificates in Non-Browser Software. Proceedings of the 2012 ACM Conference on Computer and Communications Security (CCS), pp. 38-49, 2012. [doi:10.1145/2382196.2382204](https://doi.org/10.1145/2382196.2382204). Shows that certificate validation was completely broken in many security-critical applications and libraries, leaving every connection they made open to a man-in-the-middle, and traces the cause to confusing TLS library APIs: what the MITM panel of Exhibit 4 becomes when a client skips the trust-anchor check that stops the attacker's own certificate there.
 - **HKDF key derivation.** H. Krawczyk, P. Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, RFC Editor, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869). Defines the extract-and-expand building block used by the key-schedule panel; TLS specifies its protocol-specific labels and transcript contexts.
+- **Session tickets and resumption against forward secrecy.** D. Springall, Z. Durumeric, J. A. Halderman. Measuring the Security Harm of TLS Crypto Shortcuts. Proceedings of the 2016 Internet Measurement Conference (IMC), pp. 33-47, 2016. [doi:10.1145/2987443.2987480](https://doi.org/10.1145/2987443.2987480). A nine-week measurement of HTTPS sites in the Alexa Top Million that finds Diffie-Hellman value reuse, session resumption and session tickets widely deployed, so that connections to 38% of the sites could be decrypted by an attacker who compromised the server up to 24 hours later, and finds TLS secrets and session state shared across domains: the leaked ticket key of Exhibit 7, Act C, measured on real servers.
+- **Replay attacks on 0-RTT.** M. Fischlin, F. Günther. Replay Attacks on Zero Round-Trip Time: The Case of the TLS 1.3 Handshake Candidates. 2017 IEEE European Symposium on Security and Privacy (EuroS&P), pp. 60-75, 2017. [doi:10.1109/eurosp.2017.18](https://doi.org/10.1109/eurosp.2017.18). Studies what replay attacks, possible because the server contributes nothing to a 0-RTT key, mean for key secrecy in the 0-RTT handshakes of the TLS 1.3 drafts, which accept such replays as inevitable rather than keeping server state, and extends the security models to capture them: the background to the replayed bill payment of Exhibit 7, Act D.
 - **Application protocol negotiation.** S. Friedl, A. Popov, A. Langley, E. Stephan. Transport Layer Security (TLS) Application-Layer Protocol Negotiation Extension. RFC 7301, RFC Editor, 2014. [doi:10.17487/RFC7301](https://doi.org/10.17487/RFC7301). The ALPN specification behind the service-binding discussion. That exercise uses declared protocol fixtures rather than adding ALPN extension bytes to the handshake.
 - **Secure TLS deployment guidance.** Y. Sheffer, P. Saint-Andre, T. Fossati. Recommendations for Secure Use of Transport Layer Security (TLS) and Datagram Transport Layer Security (DTLS). RFC 9325, RFC Editor, 2022. [doi:10.17487/RFC9325](https://doi.org/10.17487/RFC9325). Secure deployment guidance for the existing SNI, ALPN and resumption discussion, especially Sections 3.7–3.10. The browser simulation is not a production TLS stack.
+- **Hybrid key agreement.** K. Kwiatkowski, P. Kampanakis, B. E. Westerbaan, D. Stebila. Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3. RFC 10024, 2026. [doi:10.17487/RFC10024](https://doi.org/10.17487/RFC10024). The published hybrid key-agreement reference cited by the lab.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [PQ TLS Handshake](https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/)
+- [SSH Handshake](https://systemslibrarian.github.io/crypto-lab-ssh-handshake/)
+- [Key Exchange](https://systemslibrarian.github.io/crypto-lab-key-exchange/)
+- [PKI Chain](https://systemslibrarian.github.io/crypto-lab-pki-chain/)
+- [Noise Pipe](https://systemslibrarian.github.io/crypto-lab-noise-pipe/)
+
+<!-- END GENERATED RELATED DEMOS -->
