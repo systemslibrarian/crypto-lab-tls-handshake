@@ -174,7 +174,7 @@ Primary sources: [Brinkmann et al., ALPACA (USENIX Security 2021)](https://www.u
 
 This lab continues to run **X25519** key exchange and **Ed25519** model certificate-chain and `CertificateVerify` signatures. It does not implement a hybrid exchange. Its Ed25519 teaching chain is not a direct example of Chrome’s P-256 CA-key rule. That rule targets P-256 **CA keys**, intermediates included, in chains to a Chrome Root Store root. It does not target the X25519 exchange. A different algorithm name does not establish security. The dated notice records the March 2027 policy and its leaf/private-PKI exceptions; the synthetic handshake does not implement Chrome’s trust policy.
 
-## Further reading
+## Curve status sources
 
 - [Curve status · Dec 2026](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md) — the shared dated notice and source record.
 - [RFC 9954](https://www.rfc-editor.org/rfc/rfc9954.html) — hybrid shared-secret protection, its conditions, and authentication scope.
@@ -233,18 +233,9 @@ diff, a successful build with a changed JavaScript bundle hash, failure of the s
 assertion, and restored source/hash/test success. Compilation, startup, navigation, skipped tests,
 and test timeouts cannot count as kills. This gate runs before the Pages artifact is uploaded.
 
-## Part of the Crypto-Lab Suite
-
-Browse related teaching labs at
-[systemslibrarian.github.io/crypto-lab](https://systemslibrarian.github.io/crypto-lab/).
-
 ## License
 
 [MIT](LICENSE) © Paul Clark (systemslibrarian)
-
----
-
-*"Whether you eat or drink, or whatever you do, do all to the glory of God." — 1 Corinthians 10:31*
 
 ## Further reading
 
@@ -277,3 +268,12 @@ The page and this list share `src/reading.json`. Run `npm run reading:write` in 
 - [Noise Pipe](https://systemslibrarian.github.io/crypto-lab-noise-pipe/)
 
 <!-- END GENERATED RELATED DEMOS -->
+
+## Part of the Crypto-Lab Suite
+
+Browse related teaching labs at
+[systemslibrarian.github.io/crypto-lab](https://systemslibrarian.github.io/crypto-lab/).
+
+---
+
+*"Whether you eat or drink, or whatever you do, do all to the glory of God." — 1 Corinthians 10:31*

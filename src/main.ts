@@ -128,7 +128,7 @@ function stopAuto(): void {
 
 function overviewSection(): string {
   return `
-  <section class="panel">
+  <section class="panel" id="overview">
     <h2 id="tls-overview-heading" tabindex="-1"><span class="section-num">1</span> What TLS 1.3 Gives You</h2>
     <p class="lead">TLS is the protocol behind every <code>https://</code> connection. The handshake's job is to turn an
       open, untrusted network into a channel with three properties — using cryptographic primitives you may have only
@@ -265,7 +265,7 @@ function integrityPanel(t: HandshakeTrace): string {
 function simulatorSection(t: HandshakeTrace): string {
   const s = t.steps[state.step];
   return `
-  <section class="panel">
+  <section class="panel" id="simulator">
     <h2><span class="section-num">2</span> Interactive Handshake Simulator</h2>
     <p class="lead">Step through a complete 1-RTT handshake to <code>${esc(t.serverName)}</code>. Every value shown is
       computed for real — the keys are derived from this session's X25519 secret and the transcript hashes are SHA-256
@@ -306,7 +306,7 @@ function byteMatchRow(hex: string, otherHex: string): string {
 function keyExchangeSection(t: HandshakeTrace): string {
   const kx = t.keyExchange;
   return `
-  <section class="panel">
+  <section class="panel" id="key-exchange">
     <h2><span class="section-num">3</span> Key Exchange — X25519 (EC)DHE</h2>
     <p class="lead">Client and server each generate an <em>ephemeral</em>
       <span class="term" tabindex="0" role="note" aria-label="ECDHE: Elliptic-Curve Diffie–Hellman, Ephemeral — a key agreement where both fresh keypairs are thrown away after the session.">ECDHE</span>
@@ -417,7 +417,7 @@ function authSection(t: HandshakeTrace): string {
   const mitmHtml = mitmPanel(t);
 
   return `
-  <section class="panel">
+  <section class="panel" id="authentication">
     <h2><span class="section-num">4</span> Authentication — Certificates &amp; Signatures</h2>
     <p class="lead">Key exchange alone proves nothing about <em>who</em> is on the other end — an attacker can do ECDHE
       too. The server proves its identity with a certificate chain plus a <code>CertificateVerify</code> signature over
@@ -456,7 +456,7 @@ function scheduleSection(t: HandshakeTrace): string {
     return `<div class="kstage ${indent ? 'indent' : ''}"><span class="tag">${esc(tag)}</span><span class="name">${esc(name)}</span><span class="val">${esc(val)}</span></div>`;
   };
   return `
-  <section class="panel">
+  <section class="panel" id="key-schedule">
     <h2><span class="section-num">5</span> Key Derivation &amp; Forward Secrecy</h2>
     <p class="lead">One ECDHE secret is never used directly. The TLS 1.3 key schedule (RFC 9846 §7.1) runs it through
       HKDF to derive a tree of independent secrets — one per direction, per phase — so compromising one never exposes
@@ -530,7 +530,7 @@ function derivationView(d: DerivationView): string {
 function recordSection(t: HandshakeTrace): string {
   const r = t.record;
   return `
-  <section class="panel">
+  <section class="panel" id="record-layer">
     <h2><span class="section-num">6</span> Record Layer — AEAD (AES-128-GCM)</h2>
     <p class="lead">After the handshake, application data is protected by
       <span class="term" tabindex="0" role="note" aria-label="AEAD: Authenticated Encryption with Associated Data — one operation that both hides the plaintext and detects any tampering, producing an authentication tag.">AEAD</span>
@@ -738,7 +738,7 @@ function resumptionSection(): string {
 
 function comparisonSection(): string {
   return `
-  <section class="panel">
+  <section class="panel" id="comparison">
     <h2><span class="section-num">9</span> TLS 1.3 vs 1.2 &amp; Takeaways</h2>
     <table>
       <caption class="lead">How TLS 1.3 cleaned up the handshake</caption>
@@ -835,15 +835,6 @@ function shortHexStr(hex: string): string {
   return hex.length <= 24 ? hex : `${hex.slice(0, 12)}…${hex.slice(-12)}`;
 }
 
-function footer(): string {
-  return `
-  <footer class="scripture-footer">
-    <div><a href="https://github.com/systemslibrarian/crypto-lab-tls-handshake">Source on GitHub</a> ·
-      <a href="https://crypto-lab.systemslibrarian.dev/">More crypto-lab demos</a></div>
-    <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
-  </footer>`;
-}
-
 // ---- render + wiring -------------------------------------------------------
 
 function bindingHandshakeChecks(): BindingHandshakeChecks {
@@ -855,6 +846,46 @@ function bindingHandshakeChecks(): BindingHandshakeChecks {
     clientFinishedValid: t.clientFinishedValid,
     sharedSecretAgrees: t.sharedSecretAgrees,
   };
+}
+
+/** The exhibit strip: a numbered jump menu to the ten numbered sections, one row on a desktop. */
+const EXHIBITS: ReadonlyArray<{ id: string; title: string }> = [
+  { id: 'overview', title: 'What TLS 1.3 Gives You' },
+  { id: 'simulator', title: 'Interactive Handshake Simulator' },
+  { id: 'key-exchange', title: 'Key Exchange' },
+  { id: 'authentication', title: 'Authentication' },
+  { id: 'key-schedule', title: 'Key Derivation &amp; Forward Secrecy' },
+  { id: 'record-layer', title: 'Record Layer' },
+  { id: 'resumption', title: 'Resumption &amp; 0-RTT' },
+  { id: 'service-binding', title: 'A Valid Handshake — For Which Service?' },
+  { id: 'comparison', title: 'TLS 1.3 vs 1.2 &amp; Takeaways' },
+  { id: 'scope', title: 'Scope' },
+];
+
+function exhibitStrip(): string {
+  const items = EXHIBITS.map(
+    (exhibit, i) =>
+      `<li><a class="exhibit-strip-item" href="#${exhibit.id}"><span class="exhibit-strip-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span> ${exhibit.title}</a></li>`,
+  ).join('\n        ');
+  return `<nav class="exhibit-strip" aria-label="Exhibits">
+        <ol role="list">
+        ${items}
+        </ol>
+      </nav>`;
+}
+
+/** Mark the exhibit whose top has passed just under the sticky top bar as the current strip item. */
+function markCurrentExhibit(): void {
+  const line = (document.querySelector('.cl-topbar')?.getBoundingClientRect().bottom ?? 0) + 96;
+  let current: string | null = null;
+  for (const exhibit of EXHIBITS) {
+    const section = document.getElementById(exhibit.id);
+    if (section && section.getBoundingClientRect().top <= line) current = exhibit.id;
+  }
+  document.querySelectorAll<HTMLAnchorElement>('.exhibit-strip-item').forEach((link) => {
+    if (current !== null && link.getAttribute('href') === `#${current}`) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  });
 }
 
 function render(): void {
@@ -876,6 +907,7 @@ function render(): void {
             the peer; the application must also check the hostname and intended service.</p>
         </aside>
       </header>
+      ${exhibitStrip()}
       ${curveStatusMarkup(curveStatusDismissed)}
       ${overviewSection()}
       ${simulatorSection(t)}
@@ -887,8 +919,8 @@ function render(): void {
       ${serviceBindingSection(state.bindingRoute, state.bindingPolicy, bindingHandshakeChecks())}
       ${comparisonSection()}
       ${scopeSection()}
-      <section class="panel curve-reading" aria-labelledby="further-reading-heading">
-        <h2 id="further-reading-heading">Further reading</h2>
+      <section class="panel curve-reading" aria-labelledby="curve-status-sources">
+        <h2 id="curve-status-sources">Curve status sources</h2>
         <ul>
           <li><a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md">Curve status · Dec 2026</a> — shared dated policy, advisory and reporting sources.</li>
           <li><a href="https://www.rfc-editor.org/rfc/rfc9954.html#section-1.3">RFC 9954 scope</a> and <a href="https://www.rfc-editor.org/rfc/rfc9954.html#section-6">security considerations</a> — conditional hybrid shared-secret protection and separate authentication.</li>
@@ -896,10 +928,10 @@ function render(): void {
           <li><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Chrome’s HTTPS announcement</a> and <a href="https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o">Root Program clarification</a> — the CA-key rule and its exceptions.</li>
         </ul>
       </section>
-    </main>
-    ${footer()}`;
+    </main>`;
 
   wire();
+  markCurrentExhibit();
 }
 
 function go(step: number): void {
@@ -1108,3 +1140,20 @@ window.addEventListener('keydown', (e) => {
 });
 
 render();
+
+let stripFrame = 0;
+window.addEventListener(
+  'scroll',
+  () => {
+    if (stripFrame) return;
+    stripFrame = window.requestAnimationFrame(() => {
+      stripFrame = 0;
+      markCurrentExhibit();
+    });
+  },
+  { passive: true },
+);
+// The exhibits are drawn after the page loads, so a link to one of them could not land on it by itself.
+if (EXHIBITS.some((exhibit) => `#${exhibit.id}` === window.location.hash)) {
+  document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+}
