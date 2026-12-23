@@ -13,7 +13,7 @@
     "doi": "10.1007/s00145-021-09384-1",
     "catalogId": "EP2020-1044",
     "checkedUtc": "2026-12-23",
-    "note": "Analyzes the full 1-RTT handshake and the resumption (PSK) handshake, with optional (EC)DHE and 0-RTT, in a multi-stage key-exchange model that tags each of the many session keys with its properties, such as authentication, forward security and replay protection, and proves the intended properties under standard assumptions: the formal account of why the key schedule of Exhibit 5 and the psk_ke, psk_dhe_ke and 0-RTT keys of Exhibit 7 differ."
+    "note": "Analyzes the full 1-RTT handshake and the resumption (PSK) handshake, with optional (EC)DHE and 0-RTT, in a multi-stage key-exchange model that tags each of the many session keys with its properties, such as authentication, forward security and replay protection, and proves the intended properties under standard assumptions: the formal account of which of those properties the full-handshake keys of Exhibit 5 and the psk_ke, psk_dhe_ke and 0-RTT keys of Exhibit 7 have."
   },
   {
     "label": "Man-in-the-middle through broken certificate validation",
