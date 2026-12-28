@@ -51,6 +51,10 @@ Finished message of the server.
 `predict(scenario)` must return a list of eight answers, in the same order: `True` if the client
 accepts the session, `False` if not. It does not matter who holds the session keys in the end.
 
+This model leaves out the encryption of the handshake. In real TLS 1.3 every message after ServerHello is
+encrypted, so an attacker who did not do the key exchange could not read or change these messages
+unnoticed.
+
 You win a game when all eight answers are right. At least two clients accept and at least two do not.
 Guessing wins about 1 game in 238. You may call `scenario.info()` up to 8 times per game.
 

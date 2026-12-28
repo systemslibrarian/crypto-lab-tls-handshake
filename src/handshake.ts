@@ -761,7 +761,7 @@ export const MITM_ATTACKS: { id: MitmAttack; label: string; premise: string }[] 
     id: 'reuse-cert',
     label: "Reuse the server's certificate",
     premise:
-      "The attacker terminates the connection with its own key share, then replays the genuine, root-signed certificate it copied off the wire. It does not have the leaf private key, so it signs CertificateVerify with a key it does control.",
+      "The attacker terminates the connection with its own key share, then presents the genuine, root-signed certificate, which any client gets by connecting to the server. It does not have the leaf private key, so it signs CertificateVerify with a key it does control.",
   },
   {
     id: 'own-key',
