@@ -59,6 +59,30 @@ The **New York Times** reported on 7 December that an unnamed source described a
 8. **A Valid Handshake — For Which Service?** — independent certificate-name, SNI, and ALPN checks against eight declared service routes.
 9. **TLS 1.3 vs 1.2 & Takeaways** — the protocol cleanup in context.
 10. **Scope** — what is faithful, compressed, or deliberately absent.
+11. **Challenge** — a Python program that predicts which clients accept, checked by real handshakes.
+
+## Challenge: Does the Client Accept?
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-tls-handshake/#challenge) lets students write and run Python in the page. It has one exercise, at intermediate level.
+
+| The program receives | It must return |
+| --- | --- |
+| eight connections, each with the messages that the attacker replaced, the kind of signature in `CertificateVerify`, and whether the client trusts the root of the attacker | a list of eight answers: `True` if the client accepts the session, and `False` if not |
+
+A game is won only when all answers agree with the lab. The lab computes no outcome before it has the answers. It then runs a real handshake for each client, puts the attacker's messages in, and does the client's three checks: the certificate chain, `CertificateVerify` and the server's `Finished`.
+
+| Program | Predicted wins | Why |
+| --- | --- | --- |
+| The worked solution | every game | It does the three checks in order, and it knows what each of them covers. |
+| The starter, which answers `False` for everything | none | In every game at least two clients accept. |
+| A program that lets the attacker copy the server's signature into its own handshake | none | The signature covers all earlier messages, and every game has a connection that shows it. |
+| The best guess without the facts | 1 in 238 | The answers are drawn first, and the 238 possible lists are equally likely. |
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. The result is about the teaching model of this lab. A client that accepts is not always safe: with a stolen key, or with the attacker's root in its list, it accepts the attacker.
+
+The rules of the game are in `src/challenge/does-the-client-accept.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `tls-handshake-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else. Python's standard library has neither X25519 nor Ed25519, so the kit uses a textbook Diffie-Hellman exchange and a small Schnorr signature. Its key schedule is the real one. Its source is in [`python/`](python/), with its own [README](python/README.md).
 
 ## What Can Go Wrong
 
@@ -194,14 +218,21 @@ Verification:
 
 ```bash
 npm run typecheck   # tsc strict, no emit
-npm test            # RFC 8448 full/resumed vectors + schedules, auth/MITM, AEAD, replay gates
+npm test            # Python kit, Challenge unit tests, then RFC 8448 vectors + schedules, auth/MITM, AEAD, replay gates
 npm run verify:service-binding # 32 route/policy outcomes + independent failure controls
 npm run build       # type-check + production bundle
 npm run test:a11y   # claims + WCAG A/AA drive, including the new panel at 320px
 npm run test:mutations # 14 replayable behavioural mutations; requires a clean committed tree
 ```
 
-`npm test` runs `scripts/phase-checks.ts`: the RFC 8448 `HKDF-Expand-Label`/Early-Secret
+The Challenge adds:
+
+- 11 unit tests: scenarios worked out by hand and run with the lab's own code, the win and lose check, fresh scenarios, and every refused answer.
+- 17 tests of the Python kit, which run with `npm test` and need only Python 3.10 or newer.
+- 13 browser tests that run real Python in the page, with an axe check of the finished panel at three widths.
+- `npm run test:challenge-mutations`, which makes 5 deliberate mistakes in the rules, one at a time, and requires a named test to fail for each. The record is `mutation-evidence-challenge.json`.
+
+`npm test` also runs `scripts/phase-checks.ts`: the RFC 8448 `HKDF-Expand-Label`/Early-Secret
 vectors, a deterministic distinct-secrets key-schedule check, certificate-chain
 accept/reject and `CertificateVerify` forge-rejection, a long-term-identity check (the leaf
 key survives a new session, the session secrets do not), per-strategy MITM invariants —

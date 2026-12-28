@@ -1,0 +1,40 @@
+{
+  "recordedAt": "2026-12-28T00:55:48.446Z",
+  "testFile": "src/challenge",
+  "sourceSha256": "9d2856b5f46d98caa0d3cbdceb62a5b51920ae253248c063e082ca37170d9623",
+  "baselineArtifactSha256": "9704b6289a56b8f1b7792e8b55b08a2a8efac5bb8f67e283edbf03bd7b16ad57",
+  "restoredArtifactSha256": "9704b6289a56b8f1b7792e8b55b08a2a8efac5bb8f67e283edbf03bd7b16ad57",
+  "mutations": [
+    {
+      "name": "a game with a wrong prediction is won",
+      "file": "src/challenge/scenario-game.ts",
+      "artifactSha256": "94fc74e56302898b0b33812e332d0f599788d8835eb67718f4fcdeeb4d44372e",
+      "failedTest": "is won only when every prediction is right"
+    },
+    {
+      "name": "a wrong prediction counts as right",
+      "file": "src/challenge/scenario-game.ts",
+      "artifactSha256": "55cd2de2aaa38cf11345a0382b8813ecbbb7a5f5e68ecd1d7f5310cf44895616",
+      "failedTest": "is won only when every prediction is right"
+    },
+    {
+      "name": "a changed EncryptedExtensions is sent as it was",
+      "file": "src/challenge/does-the-client-accept.ts",
+      "artifactSha256": "e4f571fab545999df05a8c522684d79cfaa95afe422024076fc14f834aad6fed",
+      "failedTest": "reproduces every connection that was worked out by hand, with real handshakes"
+    },
+    {
+      "name": "the client does not check Finished",
+      "file": "src/challenge/does-the-client-accept.ts",
+      "artifactSha256": "e7617617c9fba866bfea6bbc037477835e43604d12e36c4ea62bebf1434ac923",
+      "failedTest": "reproduces every connection that was worked out by hand, with real handshakes"
+    },
+    {
+      "name": "no client trusts the root of the attacker",
+      "file": "src/challenge/does-the-client-accept.ts",
+      "artifactSha256": "fdc30b930bc2778e80c821f7af18a90e0113b989daa614fc717f214a2b8dda58",
+      "failedTest": "reproduces every connection that was worked out by hand, with real handshakes"
+    }
+  ],
+  "allKilled": true
+}

@@ -103,7 +103,7 @@ function serializeClientHello(random: Uint8Array, keyShare: Uint8Array): Uint8Ar
   return handshakeMessage(HS_CLIENT_HELLO, body);
 }
 
-function serializeServerHello(random: Uint8Array, keyShare: Uint8Array): Uint8Array {
+export function serializeServerHello(random: Uint8Array, keyShare: Uint8Array): Uint8Array {
   const keyShareEntry = concatBytes(u16(GROUP_X25519), vec(keyShare, 2));
   const body = concatBytes(
     u16(TLS12_LEGACY),
@@ -122,7 +122,7 @@ function serializeServerHello(random: Uint8Array, keyShare: Uint8Array): Uint8Ar
   return handshakeMessage(HS_SERVER_HELLO, body);
 }
 
-function serializeCertificate(chain: CertChain): Uint8Array {
+export function serializeCertificate(chain: CertChain): Uint8Array {
   const entry = (subject: string, issuer: string, pub: Uint8Array, sig: Uint8Array): Uint8Array =>
     concatBytes(vec(utf8(subject), 1), vec(utf8(issuer), 1), vec(pub, 1), vec(sig, 1));
   const list = concatBytes(
@@ -132,7 +132,7 @@ function serializeCertificate(chain: CertChain): Uint8Array {
   return handshakeMessage(HS_CERTIFICATE, concatBytes(vec(new Uint8Array(), 1), vec(list, 3)));
 }
 
-function serializeCertificateVerify(signature: Uint8Array): Uint8Array {
+export function serializeCertificateVerify(signature: Uint8Array): Uint8Array {
   return handshakeMessage(HS_CERTIFICATE_VERIFY, concatBytes(u16(SIG_ED25519), vec(signature, 2)));
 }
 

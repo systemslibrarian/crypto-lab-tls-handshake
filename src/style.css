@@ -184,6 +184,11 @@ a {
   /* An odd last cell takes the whole row. */
   .exhibit-strip > ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
+/* Eleven names are too many for one row, so a desktop has six cells in the first row and five in the second. */
+@media (min-width: 761px) {
+  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .exhibit-strip > ol > li:last-child { grid-column: span 2; }
+}
 
 /* A strip link lands its section just under the sticky top bar. */
 .shell > section[id] { scroll-margin-top: 5rem; }
@@ -1244,6 +1249,49 @@ td.no {
 }
 
 /* ---- The end of the page: Further reading, Related demos, the verse ------ */
+
+/* The Challenge. The shared panel brings its own stylesheet and reads the --student-* names;
+   they point at this lab's own colours. */
+.cl-hero + .challenge-callout { margin: 1rem 0 0; border: 1px solid var(--accent); background: var(--panel-solid); }
+.cl-hero + .challenge-callout a { color: var(--accent); font-weight: 700; }
+#challenge {
+  --student-accent: var(--accent);
+  --student-accent-hover: #9ac2fa;
+  --student-accent-ink: #0a0f18;
+  --student-bg: var(--bg0);
+  --student-bg-raised: #16233a;
+  --student-surface: var(--panel-solid);
+  --student-surface-2: #16233a;
+  --student-surface-3: #1e2f4d;
+  --student-border: var(--control-border);
+  --student-border-strong: #8498b6;
+  --student-text: var(--ink);
+  --student-text-dim: #b4c3d9;
+  --student-text-muted: var(--muted);
+  --student-neutral: var(--muted);
+  --student-neutral-bg: #16233a;
+  --student-ok: var(--ok);
+  --student-ok-bg: #0f3329;
+  --student-ok-ink: var(--ink);
+  --student-warning: var(--warn);
+  --student-warning-bg: #33290f;
+  --student-alarm: var(--bad);
+  --student-alarm-bg: #3a1822;
+  --student-alarm-ink: var(--ink);
+  --student-mono: ui-monospace, Menlo, Consolas, monospace;
+  --student-display: system-ui, Arial, sans-serif;
+  scroll-margin-top: 5rem;
+  margin: 1.5rem 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--control-border);
+  border-radius: 10px;
+  background: var(--panel-solid);
+}
+#challenge details { padding: .8rem 1rem; }
+#challenge #student-trace { max-height: 20rem; overflow-y: auto; }
+/* This lab removes the browser's margins everywhere. The panel's text needs them back. */
+:where(#challenge) :is(h3, h4, p, ul, ol, dl, pre) { margin: revert; }
+:where(#challenge) :is(ul, ol) { padding: revert; }
 
 #further-reading,
 .related-demos,

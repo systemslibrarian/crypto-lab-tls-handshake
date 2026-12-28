@@ -1,0 +1,51 @@
+{
+  "about": "Connections with answers worked out by hand from the three client checks of TLS 1.3 (RFC 9846, sections 4.5.2, 4.5.3 and 7.1). The page test and the Python kit read this file.",
+  "cases": [
+    {
+      "why": "The three moves of the exhibit: relay, reuse the certificate, sign with its own key.",
+      "connections": [
+        {"connection": "C1", "server_hello": "server", "encrypted_extensions": "unchanged", "certificate": "server", "certificate_verify": "copied", "client_trusts_attacker_root": false},
+        {"connection": "C2", "server_hello": "attacker", "encrypted_extensions": "unchanged", "certificate": "server", "certificate_verify": "attacker_key", "client_trusts_attacker_root": false},
+        {"connection": "C3", "server_hello": "attacker", "encrypted_extensions": "unchanged", "certificate": "attacker", "certificate_verify": "attacker_key", "client_trusts_attacker_root": false}
+      ],
+      "accepts": [true, false, false]
+    },
+    {
+      "why": "The real signature of the server does not help the attacker, because it covers the messages before it.",
+      "connections": [
+        {"connection": "C1", "server_hello": "attacker", "encrypted_extensions": "unchanged", "certificate": "server", "certificate_verify": "copied", "client_trusts_attacker_root": false},
+        {"connection": "C2", "server_hello": "server", "encrypted_extensions": "changed", "certificate": "server", "certificate_verify": "copied", "client_trusts_attacker_root": false},
+        {"connection": "C3", "server_hello": "attacker", "encrypted_extensions": "unchanged", "certificate": "attacker", "certificate_verify": "copied", "client_trusts_attacker_root": true}
+      ],
+      "accepts": [false, false, false]
+    },
+    {
+      "why": "The attacker wins with the stolen key of the server, also when the client trusts only the real root.",
+      "connections": [
+        {"connection": "C1", "server_hello": "attacker", "encrypted_extensions": "unchanged", "certificate": "server", "certificate_verify": "stolen_server_key", "client_trusts_attacker_root": false},
+        {"connection": "C2", "server_hello": "attacker", "encrypted_extensions": "changed", "certificate": "server", "certificate_verify": "stolen_server_key", "client_trusts_attacker_root": true},
+        {"connection": "C3", "server_hello": "attacker", "encrypted_extensions": "unchanged", "certificate": "attacker", "certificate_verify": "stolen_server_key", "client_trusts_attacker_root": true}
+      ],
+      "accepts": [true, true, false]
+    },
+    {
+      "why": "A client that trusts the root of the attacker accepts its whole chain. Another client does not.",
+      "connections": [
+        {"connection": "C1", "server_hello": "attacker", "encrypted_extensions": "unchanged", "certificate": "attacker", "certificate_verify": "attacker_key", "client_trusts_attacker_root": true},
+        {"connection": "C2", "server_hello": "attacker", "encrypted_extensions": "changed", "certificate": "attacker", "certificate_verify": "attacker_key", "client_trusts_attacker_root": true},
+        {"connection": "C3", "server_hello": "attacker", "encrypted_extensions": "unchanged", "certificate": "attacker", "certificate_verify": "attacker_key", "client_trusts_attacker_root": false},
+        {"connection": "C4", "server_hello": "server", "encrypted_extensions": "unchanged", "certificate": "server", "certificate_verify": "copied", "client_trusts_attacker_root": true}
+      ],
+      "accepts": [true, true, false, true]
+    },
+    {
+      "why": "Without its own key exchange the attacker cannot make a Finished message for changed messages.",
+      "connections": [
+        {"connection": "C1", "server_hello": "server", "encrypted_extensions": "changed", "certificate": "server", "certificate_verify": "stolen_server_key", "client_trusts_attacker_root": false},
+        {"connection": "C2", "server_hello": "server", "encrypted_extensions": "unchanged", "certificate": "attacker", "certificate_verify": "attacker_key", "client_trusts_attacker_root": true},
+        {"connection": "C3", "server_hello": "server", "encrypted_extensions": "unchanged", "certificate": "server", "certificate_verify": "attacker_key", "client_trusts_attacker_root": false}
+      ],
+      "accepts": [false, false, false]
+    }
+  ]
+}

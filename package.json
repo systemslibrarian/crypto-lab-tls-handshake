@@ -8,7 +8,9 @@
     "build": "npm run reading:check && tsc && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "tsx scripts/phase-checks.ts all",
+    "test": "npm run test:python && vitest run && tsx scripts/phase-checks.ts all",
+    "test:python": "python3 -B -m unittest discover -s python/tests",
+    "test:challenge-mutations": "node scripts/check-challenge-mutations.mjs",
     "verify:keyschedule": "tsx scripts/phase-checks.ts keyschedule",
     "verify:auth": "tsx scripts/phase-checks.ts auth",
     "verify:record": "tsx scripts/phase-checks.ts record",
@@ -23,9 +25,11 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
+    "crypto-lab-hidden-bit": "github:systemslibrarian/crypto-lab-hidden-bit#b70969fc88ded0ca8c983a9d1874f720072fbbd8",
     "tsx": "^4.23.16",
     "typescript": "~7.1.2",
-    "vite": "^8.4.5"
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
   },
   "dependencies": {
     "@noble/curves": "^2.5.1"

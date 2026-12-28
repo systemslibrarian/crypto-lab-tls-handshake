@@ -1,5 +1,7 @@
 import './style.css';
 import { curveStatusMarkup } from './curve-status';
+import { placeCallout } from './challenge/panel';
+import { mountTlsHandshakeChallenge } from './student-challenge';
 import {
   MITM_ATTACKS,
   runFullHandshake,
@@ -848,7 +850,7 @@ function bindingHandshakeChecks(): BindingHandshakeChecks {
   };
 }
 
-/** The exhibit strip: a numbered jump menu to the ten numbered sections, one row on a desktop. */
+/** The exhibit strip: a numbered jump menu to the ten numbered sections and the Challenge, in two rows on a desktop. */
 const EXHIBITS: ReadonlyArray<{ id: string; title: string }> = [
   { id: 'overview', title: 'What TLS 1.3 Gives You' },
   { id: 'simulator', title: 'Interactive Handshake Simulator' },
@@ -860,6 +862,7 @@ const EXHIBITS: ReadonlyArray<{ id: string; title: string }> = [
   { id: 'service-binding', title: 'A Valid Handshake — For Which Service?' },
   { id: 'comparison', title: 'TLS 1.3 vs 1.2 &amp; Takeaways' },
   { id: 'scope', title: 'Scope' },
+  { id: 'challenge', title: 'Challenge' },
 ];
 
 function exhibitStrip(): string {
@@ -932,6 +935,8 @@ function render(): void {
 
   wire();
   markCurrentExhibit();
+  // The callout to the Challenge stands under the hero, which was just drawn again.
+  placeCallout();
 }
 
 function go(step: number): void {
@@ -1129,7 +1134,8 @@ function animatePacket(): void {
 
 // Global keyboard navigation for the simulator.
 window.addEventListener('keydown', (e) => {
-  if ((e.target as Element | null)?.closest('input, select, textarea, [contenteditable="true"]')) return;
+  // The Challenge has buttons and scrolling boxes of its own, so the arrows belong to them there.
+  if ((e.target as Element | null)?.closest('input, select, textarea, [contenteditable="true"], #challenge')) return;
   if (e.key === 'ArrowRight') {
     stopAuto();
     go(state.step + 1);
@@ -1140,6 +1146,7 @@ window.addEventListener('keydown', (e) => {
 });
 
 render();
+mountTlsHandshakeChallenge(document.querySelector<HTMLElement>('#challenge')!);
 
 let stripFrame = 0;
 window.addEventListener(
