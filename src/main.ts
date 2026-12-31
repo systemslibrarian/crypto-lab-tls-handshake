@@ -799,7 +799,7 @@ const SCOPE: { heading: string; bullets: string[] }[] = [
     heading: 'Where exactness is compressed for teaching',
     bullets: [
       'Only the application-data record is actually AEAD-sealed. Messages badged "🔒 handshake key" are computed and framed for real, and their contents really are what a TLS 1.3 server would send at that point, but they are not separately encrypted into records here — the badge describes the layer they belong to, not an encryption step this demo performed.',
-      'The server\'s "long-term" Ed25519 leaf key persists for the lifetime of the page, not across reloads. Nothing is stored.',
+      'The server\'s "long-term" Ed25519 leaf key persists for the lifetime of the page, not across reloads. No key is stored.',
       'Both endpoints run in the same JavaScript context. There is no network, no record fragmentation, and no timing behaviour to observe.',
       'The stateless ticket is a labelled teaching format: AES-128-GCM under one in-memory STEK over the PSK and minimal policy state. RFC 9846 intentionally leaves ticket contents opaque.',
       'The MITM exhibit attacks this session\'s real material: the real ClientHello, the real EncryptedExtensions, the real chain, and the real CertificateVerify signature. The transcript hashes it compares are SHA-256 over the bytes each party actually received, and every verdict is the output of the same verification the honest handshake runs.',
